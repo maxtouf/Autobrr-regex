@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur Regex Autobrr</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Générateur Regex Autobrr</h1>
+            <p>Générez facilement des expressions régulières pour vos filtres Autobrr</p>
+        </header>
+
+        <main>
+            <div class="form-section">
+                <div class="input-group">
+                    <label for="keywords">Mots-clés (titre du contenu) :</label>
+                    <input type="text" id="keywords" placeholder="ex: Witch Watch, Rascal Does Not Dream">
+                </div>
+
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label>Type de contenu :</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="type" value="serie" checked> Série</label>
+                            <label><input type="checkbox" name="type" value="film"> Film</label>
+                            <label><input type="checkbox" name="type" value="docu"> Documentaire</label>
+                            <label><input type="checkbox" name="type" value="emission"> Émission TV</label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Qualité :</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="quality" value="1080p" checked> 1080p</label>
+                            <label><input type="checkbox" name="quality" value="720p"> 720p</label>
+                            <label><input type="checkbox" name="quality" value="2160p"> 2160p (4K)</label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Source :</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="source" value="WEB"> WEB</label>
+                            <label><input type="checkbox" name="source" value="WEBRip"> WEBRip</label>
+                            <label><input type="checkbox" name="source" value="BluRay"> BluRay</label>
+                            <label><input type="checkbox" name="source" value="SUBFRENCH"> SUBFRENCH</label>
+                            <label><input type="checkbox" name="source" value="FRENCH"> FRENCH</label>
+                            <label><input type="checkbox" name="source" value="VOSTFR"> VOSTFR</label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Codec :</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="codec" value="x264"> x264</label>
+                            <label><input type="checkbox" name="codec" value="x265"> x265</label>
+                            <label><input type="checkbox" name="codec" value="H264"> H264</label>
+                            <label><input type="checkbox" name="codec" value="H265"> H265</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="advanced-options">
+                    <details>
+                        <summary>Options avancées</summary>
+                        <div class="advanced-grid">
+                            <label>
+                                <input type="checkbox" id="caseSensitive"> Sensible à la casse
+                            </label>
+                            <label>
+                                <input type="checkbox" id="exactMatch"> Correspondance exacte
+                            </label>
+                            <label>
+                                <input type="checkbox" id="includeTeam"> Inclure les teams de release
+                            </label>
+                            <label>
+                                <input type="checkbox" id="includeYear"> Inclure l'année
+                            </label>
+                        </div>
+                    </details>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">Générer la Regex</button>
+            </div>
+
+            <div class="result-section">
+                <div class="result-header">
+                    <label for="regexOutput">Expression régulière générée :</label>
+                    <button id="copyBtn" class="copy-btn">📋 Copier</button>
+                </div>
+                <textarea id="regexOutput" readonly placeholder="Votre regex apparaîtra ici..."></textarea>
+                
+                <div class="preview-section">
+                    <h3>Aperçu des correspondances :</h3>
+                    <div id="matchPreview" class="match-preview"></div>
+                </div>
+
+                <div class="examples-section">
+                    <h3>Exemples de torrents testés :</h3>
+                    <div id="examplesList" class="examples-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
